@@ -22,8 +22,8 @@ The system loads documents (PDFs), embeds them using OpenAI embeddings, stores v
 rag-chatbot/
 │── data/                # PDF documents to index
 │── chroma_db/           # Persisted Chroma vector store
-│── app.py               # Main application (RAG + Gradio)
-│── ingest.py            # Document loading + splitting + indexing
+│── chatbot.py               # Main application (RAG + Gradio)
+│── ingest_database.py            # Document loading + splitting + indexing
 │── README.md            # Documentation
 │── .env.example         # API keys and environment variables
 │── requirements.txt     # Python dependencies
@@ -58,7 +58,7 @@ pip install -r requirements.txt
 
 ## 🔑 Environment Variables
 
-Create a **`.env`** file with:
+Create a **`.env.example`** file with:
 
 ```
 OPENAI_API_KEY=your_api_key_here
@@ -71,7 +71,7 @@ OPENAI_API_KEY=your_api_key_here
 Run this to load PDFs → split text → embed → store in Chroma:
 
 ```bash
-python ingest.py
+python ingest_database.py
 ```
 
 This populates the `chroma_db/` directory.
@@ -81,7 +81,7 @@ This populates the `chroma_db/` directory.
 ## 💬 Run the Chatbot
 
 ```bash
-python app.py
+python chatbot.py
 ```
 
 This launches a **Gradio web UI**.
